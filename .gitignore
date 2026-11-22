@@ -24,3 +24,9 @@ Thumbs.db
 test_R-ipynb
 test.ipynb
 test.R
+
+#PDFs
+Modulo1_Tarea2_2.pdf
+
+#Credenciales
+.env
