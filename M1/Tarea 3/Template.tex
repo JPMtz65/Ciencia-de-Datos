@@ -1,0 +1,94 @@
+\documentclass[12pt,letterpaper, onecolumn]{exam}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{hyperref}
+\usepackage[spanish,mexico]{babel}
+\usepackage[lmargin=60pt, tmargin=1in]{geometry}  %For centering solution box
+\lhead{}
+\rhead{Módulo \#1, Tarea \#3\\}
+% \chead{\hline} % Un-comment to draw line below header
+\thispagestyle{empty}   %For removing header/footer from page 1
+
+
+\usepackage{xcolor}
+\usepackage{listings}
+
+% 1. Definir paleta de colores estilo editor de código (Jupyter / VS Code)
+\definecolor{fondogris}{rgb}{0.96,0.96,0.96}      % Gris muy claro para el fondo
+\definecolor{bordegris}{rgb}{0.82,0.82,0.82}      % Gris medio para el marco
+\definecolor{colorcomentarios}{rgb}{0.25,0.5,0.35}% Verde oscuro para comentarios
+\definecolor{colorpalabrasclave}{rgb}{0.0,0.2,0.7}% Azul fuerte para def, import, for, if
+\definecolor{colorcadenas}{rgb}{0.65,0.15,0.15}   % Rojo ladrillo para strings ('texto')
+\definecolor{colornumeros}{rgb}{0.45,0.45,0.45}   % Gris para números de línea
+
+% 2. Crear el estilo personalizado "estiloPython"
+\lstdefinestyle{estiloPython}{
+    backgroundcolor=\color{fondogris},   
+    commentstyle=\color{colorcomentarios}\itshape,
+    keywordstyle=\color{colorpalabrasclave}\bfseries,
+    numberstyle=\tiny\color{colornumeros},
+    stringstyle=\color{colorcadenas},
+    basicstyle=\ttfamily\footnotesize, % Tipografía tipo \texttt y tamaño compacto
+    breakatwhitespace=false,         
+    breaklines=true,                   % Salto de línea automático si una línea es muy larga
+    captionpos=b,                      % Posición del título abajo (opcional)
+    keepspaces=true,                   % Respeta la indentación exacta de Python
+    numbers=left,                      % Números de línea a la izquierda (pon 'none' si no los quieres)
+    numbersep=8pt,                     % Separación entre números y código
+    showspaces=false,                
+    showstringspaces=false,
+    showtabs=false,                  
+    tabsize=4,
+    frame=single,                      % Dibuja un recuadro alrededor
+    rulecolor=\color{bordegris},       % Color del borde del recuadro
+    xleftmargin=12pt,                  % Margen izquierdo para que los números no salgan del margen
+    framexleftmargin=12pt,
+    % Soporte para acentos y eñes dentro de los comentarios de Python
+    literate={á}{{\'a}}1 {é}{{\'e}}1 {í}{{\'i}}1 {ó}{{\'o}}1 {ú}{{\'u}}1
+             {Á}{{\'A}}1 {É}{{\'E}}1 {Í}{{\'I}}1 {Ó}{{\'O}}1 {Ú}{{\'U}}1
+             {ñ}{{\~n}}1 {Ñ}{{\~N}}1
+}
+
+% 3. Activar este estilo por defecto
+\lstset{style=estiloPython}
+
+\begin{document}
+
+\begingroup  
+    \centering
+    \Large Módulo \#1\\
+    \Large Plantilla para código \\[0.5em]
+    \large Raúl López Benítez\par
+    
+\endgroup
+\rule{\textwidth}{1 pt}
+\pointsdroppedatright   %Self-explanatory
+\printanswers
+\renewcommand{\solutiontitle}{\noindent\textbf{Ans:}\enspace}   %Replace "Ans:" with starting keyword in solution box
+
+
+\noindent Ponemos el código en los bloques de \texttt{ $\backslash$begin\{lstlisting\} $\backslash$end\{lstlisting\}}
+
+\begin{lstlisting}[language=Python]
+#Ejemplo
+import pandas as pd 
+from plotnine import * 
+
+df = pd.read_csv(r",/data.csv")
+
+\end{lstlisting}
+
+\noindent Podemos poner los bloque que queramos 
+
+\begin{lstlisting}[language=Python]
+total_viajes = df.groupby("Bici")["Bici"].agg("count")
+
+\end{lstlisting}
+
+
+
+
+
+\end{document}
